@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<!-- ARSIP: index.html versi satu-file sebelum dipecah ke project React (Vite + Tailwind).
+     File ini tidak dipakai oleh build; hanya cadangan rollback. -->
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ariana Tour & Travel – Biro Wisata Resmi Pemalang | Jawa, Bali & Lombok</title>
+<meta name="description" content="Ariana Tour & Travel, biro perjalanan wisata resmi di Pemalang. Paket wisata Jawa, Bali, Lombok, study tour, wisata religi Wali Songo & sewa bus pariwisata. Harga bisa disesuaikan budget Anda.">
+<link rel="icon" href="assets/logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2a6b;--blue:#0a4fb3;--gold:#c9992b;--gold-2:#f0cf75;--black:#000;--ink:#0a0a0a;--white:#fff;--soft:#cfd8e6;--pill:#5d8fb4;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:var(--black);color:var(--white);line-height:1.6}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.img{background-size:cover;background-position:center;background-color:#10233f}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(135deg,#0b2a6b,#0a4fb3 55%,#0d7f8f)}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity .8s}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.1) 40%,rgba(0,0,0,.75))}
+.nav{position:relative;z-index:5;margin:28px auto 0;width:calc(100% - 48px);max-width:1180px;background:rgba(10,10,10,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:space-between;padding:12px 26px;border-radius:4px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.5px}
+.brand img{height:42px;width:auto;background:#fff;border-radius:6px;padding:2px 6px}
+.nav ul{display:flex;gap:34px;list-style:none;font-size:.9rem;align-items:center}
+.nav ul a{padding-bottom:4px;border-bottom:2px solid transparent}
+.nav ul a:hover,.nav ul a.active{border-color:var(--gold-2)}
+.nav .cta{background:var(--gold);color:#fff;padding:9px 18px;border-radius:999px;font-weight:600;border:0}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+.hero-body{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:40px}
+.hero h1{font-size:clamp(2.6rem,8vw,5.6rem);line-height:1.02;font-weight:800;text-transform:uppercase;max-width:760px}
+.hero-desc{display:flex;justify-content:space-between;gap:40px;margin-top:48px;font-size:.82rem;color:var(--soft);max-width:1100px}
+.hero-desc p{max-width:420px}
+.hero-btns{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:999px;font-weight:700;font-size:.9rem;cursor:pointer;border:0;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(90deg,var(--gold),var(--gold-2));color:#1a1200}
+.btn-wa{background:var(--wa);color:#fff}
+.dots{position:absolute;z-index:4;right:34px;top:34%;display:flex;flex-direction:column;gap:12px;font-size:.85rem;text-align:right}
+.dots button{background:none;border:0;color:#fff;opacity:.7;cursor:pointer;font:inherit}
+.dots button.on{opacity:1;font-size:1.5rem;font-weight:700}
+.trust{background:#050a18;border-top:1px solid #172544;border-bottom:1px solid #172544}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:30px 24px;text-align:center}
+.trust b{display:block;color:var(--gold-2);font-size:1.5rem}
+.trust span{font-size:.8rem;color:var(--soft)}
+.finder{background:#000;padding:70px 0 30px}
+.finder h2,.sec-title{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;text-align:center;text-transform:uppercase;margin-bottom:10px}
+.sec-sub{text-align:center;color:var(--soft);max-width:640px;margin:0 auto 36px;font-size:.92rem}
+.bar{display:flex;max-width:860px;margin:0 auto;border-radius:999px;overflow:hidden;background:#fff}
+.bar label{flex:1;display:flex;align-items:center;border-right:2px solid #000;color:#000}
+.bar select{width:100%;border:0;background:transparent;padding:18px 20px;font:600 .9rem 'Montserrat';text-transform:uppercase;color:#000;cursor:pointer;outline:none}
+.bar button{flex:1.1;border:0;background:var(--pill);color:#fff;font:700 .95rem 'Montserrat';text-transform:uppercase;line-height:1.2;cursor:pointer;padding:12px}
+.bar button:hover{background:#4a7ba1}
+.dest{background:#000;padding:30px 0 70px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:960px;margin:0 auto}
+.card{text-align:center;font-family:'Poppins',sans-serif;font-size:.95rem}
+.card .img{aspect-ratio:3/4;border-radius:4px;transition:transform .3s}
+.card:hover .img{transform:scale(1.03)}
+.card p{margin-top:12px}
+.lines{display:flex;justify-content:space-between;max-width:1100px;margin:44px auto 0;padding:0 24px}
+.lines i{display:block;height:2px;background:#fff;width:26%}
+.promo{background:linear-gradient(180deg,#000,#071433 50%,#000);padding:80px 0}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.pkg{background:#0c1530;border:1px solid #1d2d57;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative;transition:transform .25s,border-color .25s}
+.pkg:hover{transform:translateY(-6px);border-color:var(--gold)}
+.pkg .img{height:190px}
+.badge{position:absolute;top:14px;left:14px;background:var(--gold);color:#1a1200;font-size:.7rem;font-weight:800;padding:5px 12px;border-radius:999px;text-transform:uppercase}
+.pkg-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pkg h3{font-size:1.1rem}
+.pkg .dur{color:var(--gold-2);font-size:.8rem;font-weight:600}
+.pkg ul{list-style:none;font-size:.85rem;color:var(--soft);flex:1}
+.pkg li::before{content:"✓ ";color:var(--gold-2);font-weight:700}
+.price{font-size:.8rem;color:var(--soft)}
+.price s{opacity:.6}
+.price b{display:block;font-size:1.35rem;color:#fff}
+.note{text-align:center;font-size:.8rem;color:var(--soft);margin-top:26px}
+.svc{background:#000;padding:70px 0}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.svc-i{border:1px solid #1d2d57;border-radius:12px;padding:24px;background:#060d20}
+.svc-i .ic{font-size:1.8rem}
+.svc-i h4{margin:10px 0 6px;font-size:.98rem}
+.svc-i p{font-size:.82rem;color:var(--soft)}
+.feature{position:relative;padding:90px 0;background:linear-gradient(135deg,#0b2a6b,#0d7f8f)}
+.feature-bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.15))}
+.feature .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center}
+.feature h2{font-size:clamp(2.2rem,5.5vw,4rem);line-height:1.05;font-weight:800;text-transform:uppercase}
+.feature p{margin-top:24px;font-size:.88rem;max-width:460px}
+.vids{display:flex;flex-direction:column;gap:22px}
+.vid{position:relative;height:170px;border:0;cursor:pointer;border-radius:2px;display:block;width:100%}
+.vid::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.2)}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border:3px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:1.4rem}
+.about{background:#050a18;padding:80px 0}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about h2{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800;margin-bottom:16px}
+.about p{color:var(--soft);font-size:.92rem;margin-bottom:14px}
+.legal{border:1px solid var(--gold);border-radius:12px;padding:26px;background:#0a1330}
+.legal h4{color:var(--gold-2);margin-bottom:12px}
+.legal li{list-style:none;font-size:.85rem;padding:8px 0;border-bottom:1px solid #1d2d57}
+.legal li:last-child{border:0}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.partner{background:#000;padding:70px 0}
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.chip{border:1px solid #1d2d57;background:#060d20;border-radius:999px;padding:10px 20px;font-size:.82rem}
+.chip small{color:var(--gold-2)}
+.rate{background:linear-gradient(90deg,var(--navy),var(--blue));padding:60px 0;text-align:center}
+.rate h2{font-size:1.8rem;margin-bottom:10px}
+.rate p{margin-bottom:22px;color:#dbe6ff}
+footer{background:#000;border-top:1px solid #172544;padding:34px 0 90px;font-size:.8rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:var(--gold-2)}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:50;background:var(--wa);color:#fff;border-radius:999px;padding:14px 22px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.4);display:flex;gap:8px;align-items:center}
+@media(max-width:900px){.nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:#0a0a0a;flex-direction:column;padding:20px;gap:18px;margin-top:6px}.nav ul.open{display:flex}.burger{display:block}.hero-desc{flex-direction:column;gap:14px;margin-top:28px}.dots{display:none}.trust .wrap,.sgrid{grid-template-columns:1fr 1fr}.cards,.pgrid{grid-template-columns:1fr}.bar{flex-direction:column;border-radius:20px}.bar label{border-right:0;border-bottom:2px solid #000}.feature .wrap,.about .wrap{grid-template-columns:1fr}.lines{display:none}}
+</style>
+</head>
+<body>
+<header class="hero" id="home">
+  <div class="hero-bg" id="heroBg"></div>
+  <nav class="nav">
+    <a href="#home" class="brand"><img src="assets/logo.jpeg" alt="Logo Ariana Tour & Travel"><span>ARIANA TOUR</span></a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <ul id="menu">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#promo">Promo</a></li>
+      <li><a href="#rate">Rate Us</a></li>
+      <li><a class="cta" href="#" data-wa="Halo Ariana Tour, saya ingin konsultasi paket wisata.">Hubungi Kami</a></li>
+    </ul>
+  </nav>
+  <div class="wrap hero-body">
+    <h1 id="heroTitle">Wonderful<br>Indonesia</h1>
+    <div class="hero-desc"><p id="heroDescL"></p><p id="heroDescR"></p></div>
+    <div class="hero-btns">
+      <a class="btn btn-gold" href="#promo">Lihat Paket Promo</a>
+      <a class="btn btn-wa" href="#" data-wa="Halo Ariana Tour, saya ingin tanya paket wisata.">💬 Chat WhatsApp</a>
+    </div>
+  </div>
+  <div class="dots" id="dots"></div>
+</header>
+<section class="trust"><div class="wrap">
+  <div><b>Sejak 2013</b><span>Berbadan hukum resmi</span></div>
+  <div><b>Resmi</b><span>Diakui Kemenpar & Kemenkumham</span></div>
+  <div><b>One Stop</b><span>Bus, hotel, tiket & tour leader</span></div>
+  <div><b>Nego</b><span>Harga disesuaikan anggaran Anda</span></div>
+</div></section>
+<section class="finder"><div class="wrap">
+  <h2>Rencanakan Perjalanan Anda</h2>
+  <p class="sec-sub">Pilih lokasi, jenis perjalanan, dan tujuan. Kami kirim penawaran terbaik langsung ke WhatsApp Anda.</p>
+  <form class="bar" id="finder">
+    <label><select id="fLoc"><option value="">Location</option><option>Pemalang & sekitarnya</option><option>Tegal / Brebes</option><option>Pekalongan / Batang</option><option>Semarang & sekitarnya</option><option>Lainnya</option></select></label>
+    <label><select id="fType"><option value="">Type</option><option>Wisata Keluarga</option><option>Study Tour</option><option>Wisata Religi</option><option>Instansi / Perusahaan</option><option>Sewa Armada</option></select></label>
+    <label><select id="fDest"><option value="">Destination</option><option>Bali</option><option>Lombok</option><option>Bromo & Jawa Timur</option><option>Jogja</option><option>Semarang</option><option>Bogor / Jakarta</option><option>Kuningan</option><option>Wali Songo</option></select></label>
+    <button type="submit">Choose<br>Your Travel</button>
+  </form>
+</div></section>
+<section class="dest"><div class="wrap"><div class="cards" id="destCards"></div></div><div class="lines"><i></i><i></i></div></section>
+<section class="promo" id="promo"><div class="wrap">
+  <h2 class="sec-title">Paket Promo Pilihan</h2>
+  <p class="sec-sub">Kuota terbatas di setiap keberangkatan. Amankan kursi Anda sekarang — cukup chat, kami bantu hitungkan paket paling pas.</p>
+  <div class="pgrid" id="pkgGrid"></div>
+  <p class="note">* Harga & jadwal promo dapat berubah sesuai musim dan jumlah peserta. Syarat & ketentuan berlaku.</p>
+</div></section>
+<section class="svc"><div class="wrap">
+  <h2 class="sec-title">Layanan Kami</h2>
+  <p class="sec-sub">Semua kebutuhan perjalanan dalam satu pintu, dari armada sampai akomodasi.</p>
+  <div class="sgrid" id="svcGrid"></div>
+</div></section>
+<section class="feature">
+  <div class="feature-bg img" style="background-image:url(assets/feature.jpg)"></div>
+  <div class="wrap">
+    <div>
+      <h2>Travel and<br>Enjoy the<br>Beauty of<br>Nature</h2>
+      <p>Dari pantai Bali yang memesona hingga kawah Bromo yang megah, kami rancang setiap perjalanan agar nyaman dari titik jemput hingga kembali pulang. Anda tinggal menikmati — urusan teknis kami yang tangani.</p>
+      <div class="hero-btns"><a class="btn btn-gold" href="#" data-wa="Halo Ariana Tour, saya ingin request itinerary.">Request Itinerary Gratis</a></div>
+    </div>
+    <div class="vids">
+      <button class="vid img" style="background-image:url(assets/video1.jpg)" data-video="" aria-label="Putar video 1"><span class="play">▶</span></button>
+      <button class="vid img" style="background-image:url(assets/video2.jpg)" data-video="" aria-label="Putar video 2"><span class="play">▶</span></button>
+    </div>
+  </div>
+</section>
+<section class="about" id="about"><div class="wrap">
+  <div>
+    <h2>Biro Wisata Resmi Pemalang yang Amanah</h2>
+    <p>Ariana Tour hadir sebagai penyedia layanan Tour & Travel untuk mewujudkan kegiatan wisata Anda — dari liburan keluarga, study tour sekolah, hingga perjalanan instansi dan perusahaan.</p>
+    <p>Kami berpegang pada tagline <b>“Senyum Anda adalah Kebanggaan Kami”</b> dan menerapkan budaya 5S: Senyum, Sapa, Salam, Sopan, dan Santun.</p>
+    <div class="mv">
+      <div><b>Visi</b><p>Menjadi biro wisata yang amanah, profesional, dan prima dalam pelayanan.</p></div>
+      <div><b>Misi</b><p>Layanan berkualitas, mendukung program pariwisata pemerintah, dan menjadi One Stop Service dengan jaringan mitra luas.</p></div>
+    </div>
+  </div>
+  <div class="legal">
+    <h4>🛡️ Legalitas & Keamanan Anda</h4>
+    <ul>
+      <li>Berdiri resmi sejak <b>29 April 2013</b></li>
+      <li>Notaris/PPAT: Bunga Melliana, SH., M.Kn</li>
+      <li>Akta Pendirian No. AHU-082.AH.02.01</li>
+      <li>Diakui Kementerian Pariwisata & Kemenkumham</li>
+      <li>Bekerja sama dengan asuransi jiwa, pengelola armada, obyek wisata & rumah makan</li>
+    </ul>
+  </div>
+</div></section>
+<section class="partner"><div class="wrap">
+  <h2 class="sec-title">Dipercaya Sekolah, Instansi & Jamaah</h2>
+  <p class="sec-sub">Beberapa mitra yang telah menempuh perjalanan bersama Ariana Tour.</p>
+  <div class="chips" id="chips"></div>
+</div></section>
+<section class="rate" id="rate"><div class="wrap">
+  <h2>Sudah Pernah Berwisata Bersama Kami?</h2>
+  <p>Saran dan ulasan Anda membuat kami terus belajar dan melayani lebih baik.</p>
+  <a class="btn btn-gold" href="#" id="rateLink" target="_blank" rel="noopener">⭐ Beri Ulasan</a>
+</div></section>
+<footer><div class="wrap">
+  <div><b>Contact Person</b><br>WA: <span id="phoneShow"></span><br>Owner: Arie Sufilianawati</div>
+  <div><b>Alamat</b><br>Jl. Pramuka No.15, Petarukan<br>Kab. Pemalang 52364, Jawa Tengah</div>
+  <div><b>Ariana Tour & Travel</b><br><em>Every Journey, A Beautiful Story.</em><br>© <span id="yr"></span> All rights reserved</div>
+</div></footer>
+<a class="wa-float" href="#" data-wa="Halo Ariana Tour, saya ingin tanya paket wisata.">💬 Chat WhatsApp</a>
+<script>
+const CONFIG={waNumber:"628568564145",phoneDisplay:"0856-8564-145",reviewUrl:""};
+const SLIDES=[
+ {t:"Wonderful<br>Indonesia",l:"Dari Sabang sampai Merauke, Indonesia menyimpan ribuan cerita. Ariana Tour menemani langkah Anda menjelajahinya dengan aman dan nyaman.",r:"Paket wisata Jawa, Bali & Lombok, lengkap dengan armada, hotel, tiket obyek wisata, dan tour leader berpengalaman.",img:"assets/hero1.jpg"},
+ {t:"Pesona<br>Bali",l:"Pulau Dewata dengan pantai, sawah terasering, dan budaya yang memikat — liburan impian bersama keluarga.",r:"Paket Bali fleksibel untuk keluarga, rombongan, dan instansi.",img:"assets/hero2.jpg"},
+ {t:"Gunung<br>Bromo",l:"Saksikan sunrise di atas lautan awan Bromo, salah satu panorama paling ikonik di Jawa Timur.",r:"Termasuk jeep, pendamping, dan itinerary yang dirancang efisien.",img:"assets/hero3.jpg"},
+ {t:"Eksotis<br>Lombok",l:"Rinjani, Gili, dan pantai berpasir putih. Lombok menunggu untuk Anda jelajahi.",r:"Cocok untuk liburan santai maupun petualangan.",img:"assets/hero4.jpg"},
+ {t:"Wisata<br>Religi",l:"Ziarah Wali Songo yang khusyuk, nyaman, dan terjadwal rapi bersama pendamping yang berpengalaman.",r:"Populer untuk jamaah, majelis taklim, dan keluarga besar.",img:"assets/hero5.jpg"}];
+const DESTS=[{n:"Gunung Bromo, Jawa Timur",img:"assets/bromo.jpg",g:"#6b4a3a,#c58a5a",dest:"Bromo & Jawa Timur"},{n:"Bali, Indonesia",img:"assets/bali.jpg",g:"#1f5a8a,#e0a15a",dest:"Bali"},{n:"Gunung Rinjani, Lombok",img:"assets/rinjani.jpg",g:"#1f6b6b,#4aa0a0",dest:"Lombok"}];
+const PACKAGES=[
+ {badge:"Best Seller",name:"Study Tour Jogja – Semarang",dur:"3 Hari 2 Malam",dest:"Jogja",items:["Bus pariwisata AC + BBM & tol","Hotel & makan sesuai paket","Tiket obyek wisata","Tour leader & P3K"],old:"Rp [harga normal]",price:"Rp [harga promo]/pax",img:"assets/pkg1.jpg",g:"#2a4d8f,#6fa3e0"},
+ {badge:"Promo Spesial",name:"Wisata Religi Wali Songo",dur:"3 Hari 2 Malam",dest:"Wali Songo",items:["Bus pariwisata nyaman","Penginapan & konsumsi","Pembimbing ziarah","Asuransi perjalanan"],old:"Rp [harga normal]",price:"Rp [harga promo]/pax",img:"assets/pkg2.jpg",g:"#1c5b4a,#4fb08a"},
+ {badge:"Favorit",name:"Paket Bali Dewata",dur:"4 Hari 3 Malam",dest:"Bali",items:["Transport Jawa–Bali PP","Hotel & sarapan","Wisata pantai, pura & oleh-oleh","Tour guide lokal"],old:"Rp [harga normal]",price:"Rp [harga promo]/pax",img:"assets/pkg3.jpg",g:"#1f5a8a,#e0a15a"},
+ {badge:"Petualangan",name:"Paket Lombok Rinjani View",dur:"4 Hari 3 Malam",dest:"Lombok",items:["Tiket & transport sesuai paket","Hotel & makan","Pantai & wisata utama","Pendamping berpengalaman"],old:"Rp [harga normal]",price:"Rp [harga promo]/pax",img:"assets/pkg4.jpg",g:"#1f6b6b,#4aa0a0"},
+ {badge:"Hemat",name:"Bromo Sunrise & Malang",dur:"3 Hari 2 Malam",dest:"Bromo & Jawa Timur",items:["Bus + jeep Bromo","Hotel & makan","Wisata Malang–Batu","Tour leader"],old:"Rp [harga normal]",price:"Rp [harga promo]/pax",img:"assets/pkg5.jpg",g:"#6b4a3a,#c58a5a"},
+ {badge:"Instansi / Rombongan",name:"Sewa Bus Pariwisata",dur:"Harian / Paket",dest:"Sewa Armada",items:["Big bus, medium, Elf & Hiace","Driver & kru berpengalaman","Armada terawat & ber-AC","Bisa request rute"],old:"",price:"Hubungi untuk penawaran",img:"assets/pkg6.jpg",g:"#333,#777"}];
+const SERVICES=[["🚌","Sewa Armada Wisata","Luxury big bus, medium, long Elf & Hiace untuk rombongan."],["🗺️","Paket Wisata","Jawa, Bali & Lombok, dari liburan keluarga hingga gathering."],["🎓","Study Tour & Kunjungan Industri","Aman, edukatif, dan terjadwal rapi untuk sekolah & kampus."],["🕌","Wisata Religi Wali Songo","Ziarah nyaman bersama pendamping berpengalaman."],["🎉","Paket Hari Besar & Khusus","Lebaran, libur panjang, dan paket sesuai kebutuhan."],["🏕️","Paket Outbound","Team building seru untuk perusahaan & komunitas."],["🎟️","Reservasi Tiket, Hotel & Restoran","Satu pintu, tanpa ribet urus sendiri."],["🚗","Rental Mobil","Perorangan & instansi, harian maupun bulanan."]];
+const PARTNERS=[["SMK Texmaco Pemalang","Jogjakarta"],["TK & KB Al Irsyad Al Islamiyah","Semarang"],["SPS Melati","Kuningan"],["SD Negeri 7 Mulyoharjo","Kuningan"],["Jamaah Al Amanah","Semarang"],["Jamaah Al Hidayah","Wali Jatim"],["Puskesmas Mulyoharjo","Jogjakarta"],["Muslimat NU Kab. Pemalang","Bali"],["SD Negeri 6 Pelutan","Bogor"],["SD Negeri 12 Pelutan","Kuningan"]];
+const $=s=>document.querySelector(s);
+const waLink=msg=>`https://wa.me/${CONFIG.waNumber}?text=${encodeURIComponent(msg)}`;
+const grad=g=>`linear-gradient(135deg,${g.split(",")[0]},${g.split(",")[1]})`;
+document.addEventListener("click",e=>{const el=e.target.closest("[data-wa]");if(!el)return;e.preventDefault();window.open(waLink(el.dataset.wa),"_blank","noopener")});
+let cur=0,timer;
+function showSlide(i){cur=i;const s=SLIDES[i];$("#heroTitle").innerHTML=s.t;$("#heroDescL").textContent=s.l;$("#heroDescR").textContent=s.r;$("#heroBg").style.backgroundImage=`url(${s.img})`;document.querySelectorAll("#dots button").forEach((b,k)=>b.classList.toggle("on",k===i))}
+$("#dots").innerHTML=SLIDES.map((_,i)=>`<button data-i="${i}">0${i+1}</button>`).join("");
+$("#dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b){showSlide(+b.dataset.i);restart()}});
+function restart(){clearInterval(timer);timer=setInterval(()=>showSlide((cur+1)%SLIDES.length),6000)}
+showSlide(0);restart();
+$("#destCards").innerHTML=DESTS.map(d=>`<a class="card" href="#" data-wa="Halo Ariana Tour, saya tertarik paket wisata ${d.dest}. Boleh minta info & harganya?"><div class="img" style="background-image:url(${d.img}),${grad(d.g)}"></div><p>${d.n}</p></a>`).join("");
+$("#pkgGrid").innerHTML=PACKAGES.map(p=>`<article class="pkg"><span class="badge">${p.badge}</span><div class="img" style="background-image:url(${p.img}),${grad(p.g)}"></div><div class="pkg-body"><h3>${p.name}</h3><span class="dur">${p.dur}</span><ul>${p.items.map(i=>`<li>${i}</li>`).join("")}</ul><div class="price">${p.old?`<s>${p.old}</s>`:""}<b>${p.price}</b></div><a class="btn btn-wa" href="#" data-wa="Halo Ariana Tour, saya tertarik paket promo: ${p.name} (${p.dur}). Mohon info jadwal, harga & ketersediaan.">Pesan via WhatsApp</a></div></article>`).join("");
+$("#svcGrid").innerHTML=SERVICES.map(s=>`<div class="svc-i"><div class="ic">${s[0]}</div><h4>${s[1]}</h4><p>${s[2]}</p></div>`).join("");
+$("#chips").innerHTML=PARTNERS.map(p=>`<div class="chip">${p[0]} <small>→ ${p[1]}</small></div>`).join("");
+$("#finder").addEventListener("submit",e=>{e.preventDefault();const loc=$("#fLoc").value||"-",type=$("#fType").value||"-",dest=$("#fDest").value||"-";window.open(waLink(`Halo Ariana Tour, saya ingin dibuatkan penawaran perjalanan.\n\nLokasi penjemputan: ${loc}\nJenis perjalanan: ${type}\nTujuan: ${dest}\n\nMohon info paket & harganya. Terima kasih.`),"_blank","noopener")});
+$("#rateLink").href=CONFIG.reviewUrl||waLink("Halo Ariana Tour, saya ingin memberi ulasan/masukan.");
+document.querySelectorAll(".vid").forEach(v=>v.addEventListener("click",()=>{if(v.dataset.video)window.open(v.dataset.video,"_blank","noopener")}));
+$("#burger").onclick=()=>$("#menu").classList.toggle("open");
+$("#phoneShow").textContent=CONFIG.phoneDisplay;
+$("#yr").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

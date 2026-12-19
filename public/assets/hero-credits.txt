@@ -1,0 +1,32 @@
+Semua foto diambil dari Wikimedia Commons (dicetak ulang maks 1920px lebar).
+Cek halaman file di https://commons.wikimedia.org/wiki/File:<NAMA FILE>
+untuk nama penulis & lisensi (umumnya CC BY / CC BY-SA yang mewajibkan atribusi).
+
+--- HERO SLIDER ---
+hero1.jpg  (Wonderful Indonesia)  File:Borobudur Sunrise 2012-01-05.jpg
+hero2.jpg  (Pesona Bali)          File:Sunset, Kuta, Bali, Indonesia, 20220825 1755 0879.jpg
+hero3.jpg  (Gunung Bromo)         File:Mount Bromo at sunrise, showing its volcanoes and Mount Semeru (background).jpg
+hero4.jpg  (Eksotis Lombok)       File:Gunung rinjani.jpg
+hero5.jpg  (Wisata Religi)        File:Ampel Mosque in 2008.jpg
+
+--- KARTU DESTINASI ---
+bromo.jpg                         File:Andhika bayu nugraha-taman nasional bromo tengger semeru.jpg
+bali.jpg                          File:Tanah Lot, Bali, Indonesia, 20220827 1008 1159.jpg
+rinjani.jpg                       File:Mt. Barujari descending Mt. Rinjani to Plawangan II.JPG
+
+--- KARTU PAKET PROMO ---
+pkg1.jpg  (Study Tour Jogja)      File:Yogyakarta Indonesia Kraton-the-Sultans-Palace-02.jpg
+pkg2.jpg  (Wisata Religi Wali Songo) File:Sisi Depan Serambi Masjid Agung Demak Kab.Demak Prop.Jateng Indonesia.jpg
+pkg3.jpg  (Paket Bali Dewata)     File:Jump! (Petitengget Beach, Seminyak, Bali).jpg
+pkg4.jpg  (Paket Lombok)          File:Senggigi Beach by Senggigi Beach Hotel.JPG
+pkg5.jpg  (Bromo & Malang)        File:Malang - Kampung Warna-Warni Jodipan - Dec 2024.jpg
+pkg6.jpg  (Sewa Bus Pariwisata)   File:Luxury Coach.jpg
+
+--- SECTION FEATURE ---
+feature.jpg (Travel and Enjoy)    File:Kawah-Ijen Indonesia Ijen-Sulfur-Miner-01.jpg
+
+--- THUMBNAIL VIDEO ---
+video1.jpg                        (salinan dari hero2.jpg — pantai Kuta Bali)
+video2.jpg                        (salinan dari hero3.jpg — sunrise Bromo)
+
+Ganti dengan foto milik sendiri kapan saja: timpa file dengan nama sama di public/assets/.
