@@ -73,6 +73,8 @@ a{color:inherit;text-decoration:none}
 /* ===== PROMO ===== */
 .promo{background:linear-gradient(180deg,#000,#071433 50%,#000);padding:80px 0}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+/* kartu terakhir sendirian di baris → tengah */
+.pgrid>.pkg:last-child:nth-child(3n+1){grid-column:2}
 .pkg{background:#0c1530;border:1px solid #1d2d57;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative;transition:transform .25s,border-color .25s}
 .pkg:hover{transform:translateY(-6px);border-color:var(--gold)}
 .pkg .img{height:190px}
