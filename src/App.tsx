@@ -1,3 +1,4 @@
+import { WaModalProvider } from "./lib/WaModalContext";
 import Hero from "./components/Hero";
 import TrustBar from "./components/TrustBar";
 import TravelFinder from "./components/TravelFinder";
@@ -13,7 +14,7 @@ import WhatsAppFloat from "./components/WhatsAppFloat";
 
 export default function App() {
   return (
-    <>
+    <WaModalProvider>
       <Hero />
       <TrustBar />
       <TravelFinder />
@@ -26,6 +27,6 @@ export default function App() {
       <RateUs />
       <Footer />
       <WhatsAppFloat />
-    </>
+    </WaModalProvider>
   );
 }

@@ -22,13 +22,20 @@ a{color:inherit;text-decoration:none}
 .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity .8s}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.1) 40%,rgba(0,0,0,.75))}
 .nav{position:relative;z-index:5;margin:28px auto 0;width:calc(100% - 48px);max-width:1180px;background:rgba(10,10,10,.72);
-  backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:space-between;padding:12px 26px;border-radius:4px}
+  backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:space-between;padding:12px 26px;border-radius:4px;overflow:visible}
 .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.5px}
 .brand img{height:42px;width:auto;background:#fff;border-radius:6px;padding:2px 6px}
-.nav ul{display:flex;gap:34px;list-style:none;font-size:.9rem;align-items:center}
-.nav ul a{padding-bottom:4px;border-bottom:2px solid transparent}
+.nav ul{display:flex;gap:24px;list-style:none;font-size:.9rem;align-items:center;flex-wrap:nowrap}
+.nav ul a{padding-bottom:4px;border-bottom:2px solid transparent;white-space:nowrap}
 .nav ul a:hover,.nav ul a.active{border-color:var(--gold-2)}
-.nav .cta{background:var(--gold);color:#fff;padding:9px 18px;border-radius:999px;font-weight:600;border:0}
+.nav .cta{background:var(--gold);color:#fff;padding:9px 18px;border-radius:999px;font-weight:600;border:0;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+/* Dropdown area WA */
+.wa-dropdown{position:absolute;top:calc(100% + 10px);right:0;background:#0d1a35;border:1px solid #1d2d57;border-radius:12px;padding:8px;min-width:220px;z-index:100;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.wa-dropdown a,.wa-dropdown button{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:#fff;text-decoration:none;transition:background .15s;background:none;border:0;width:100%;cursor:pointer;font:inherit}
+.wa-dropdown a:hover,.wa-dropdown button:hover{background:#1d2d57}
+.wa-dropdown a span,.wa-dropdown button span{display:flex;flex-direction:column;line-height:1.3}
+.wa-dropdown a strong,.wa-dropdown button strong{font-size:.85rem}
+.wa-dropdown a small,.wa-dropdown button small{font-size:.75rem;color:var(--gold-2)}
 .burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
 .hero-body{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:40px}
 .hero h1{font-size:clamp(2.6rem,8vw,5.6rem);line-height:1.02;font-weight:800;text-transform:uppercase;max-width:760px}
@@ -152,3 +159,15 @@ footer b{color:var(--gold-2)}
   .mv{grid-template-columns:1fr}
   .lines{display:none}
 }
+
+/* ===== WA AREA MODAL ===== */
+.wa-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
+.wa-modal{background:#0d1a35;border:1px solid #1d2d57;border-radius:16px;padding:28px 24px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px}
+.wa-modal-title{font-size:1rem;font-weight:700;text-align:center;color:var(--gold-2);margin-bottom:4px}
+.wa-modal-btn{display:flex;align-items:center;gap:14px;background:#0a2a1a;border:1px solid var(--wa);border-radius:12px;padding:14px 16px;color:#fff;cursor:pointer;transition:background .15s;text-align:left;width:100%}
+.wa-modal-btn:hover{background:#0f3d26}
+.wa-modal-btn span{display:flex;flex-direction:column;line-height:1.4}
+.wa-modal-btn strong{font-size:.9rem}
+.wa-modal-btn small{font-size:.78rem;color:var(--gold-2)}
+.wa-modal-close{background:transparent;border:1px solid #1d2d57;color:var(--soft);border-radius:8px;padding:9px;cursor:pointer;font-size:.82rem;margin-top:4px}
+.wa-modal-close:hover{background:#1d2d57}

@@ -5,13 +5,13 @@ export default function About() {
         <div>
           <h2>Biro Wisata Resmi Pemalang yang Amanah</h2>
           <p>
-            Ariana Tour hadir sebagai penyedia layanan Tour &amp; Travel untuk
-            mewujudkan kegiatan wisata Anda — dari liburan keluarga, study tour
-            sekolah, hingga perjalanan instansi dan perusahaan.
+            Ariana Tour &amp; Travel hadir sebagai penyedia layanan jasa
+            pariwisata untuk mewujudkan kegiatan wisata Anda — dari liburan
+            keluarga, outing class, hingga perjalanan instansi dan perusahaan.
           </p>
           <p>
             Kami berpegang pada tagline{" "}
-            <b>“Senyum Anda adalah Kebanggaan Kami”</b> dan menerapkan budaya
+            <b>"Every Journey, A Beautiful Story."</b> dan menerapkan budaya
             5S: Senyum, Sapa, Salam, Sopan, dan Santun.
           </p>
           <div className="mv">

@@ -1,23 +1,13 @@
 import { useState, type FormEvent } from "react";
 import { FINDER_OPTIONS as OPT } from "../data/finder";
-import { openWa } from "../lib/wa";
+import { useWaModal } from "../lib/WaModalContext";
 
-/** Render opsi: baris yang diawali "──" jadi <optgroup> tak bisa dipilih. */
 function renderOptions(list: string[], placeholder: string) {
   return list.map((o, i) => {
     if (o.startsWith("──")) {
-      // header grup → disabled, style italic
-      return (
-        <option key={i} value={o} disabled style={{ fontStyle: "italic", color: "#888" }}>
-          {o}
-        </option>
-      );
+      return <option key={i} value={o} disabled style={{ fontStyle: "italic", color: "#888" }}>{o}</option>;
     }
-    return (
-      <option key={i} value={o}>
-        {o || placeholder}
-      </option>
-    );
+    return <option key={i} value={o}>{o || placeholder}</option>;
   });
 }
 
@@ -25,6 +15,7 @@ export default function TravelFinder() {
   const [loc, setLoc] = useState("");
   const [type, setType] = useState("");
   const [dest, setDest] = useState("");
+  const { openWaModal } = useWaModal();
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -34,7 +25,7 @@ export default function TravelFinder() {
       `Jenis perjalanan: ${type || "-"}\n` +
       `Tujuan: ${dest || "-"}\n\n` +
       `Mohon info paket & harganya. Terima kasih.`;
-    openWa(msg);
+    openWaModal(msg);
   };
 
   return (
@@ -47,35 +38,21 @@ export default function TravelFinder() {
         </p>
         <form className="bar" onSubmit={onSubmit}>
           <label>
-            <select
-              value={loc}
-              onChange={(e) => setLoc(e.target.value)}
-              aria-label="Pilih lokasi penjemputan"
-            >
+            <select value={loc} onChange={(e) => setLoc(e.target.value)} aria-label="Pilih lokasi penjemputan">
               {renderOptions(OPT.locations, "Location")}
             </select>
           </label>
           <label>
-            <select
-              value={type}
-              onChange={(e) => setType(e.target.value)}
-              aria-label="Pilih jenis perjalanan"
-            >
+            <select value={type} onChange={(e) => setType(e.target.value)} aria-label="Pilih jenis perjalanan">
               {renderOptions(OPT.types, "Type")}
             </select>
           </label>
           <label>
-            <select
-              value={dest}
-              onChange={(e) => setDest(e.target.value)}
-              aria-label="Pilih destinasi"
-            >
+            <select value={dest} onChange={(e) => setDest(e.target.value)} aria-label="Pilih destinasi">
               {renderOptions(OPT.destinations, "Destination")}
             </select>
           </label>
-          <button type="submit">
-            Choose<br />Your Travel
-          </button>
+          <button type="submit">Choose<br />Your Travel</button>
         </form>
       </div>
     </section>

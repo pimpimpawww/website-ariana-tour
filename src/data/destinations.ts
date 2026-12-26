@@ -10,5 +10,5 @@ export interface Destination {
 export const DESTS: Destination[] = [
   {n:"Gunung Bromo, Jawa Timur", img:"bromo.jpg", g:"#6b4a3a,#c58a5a", dest:"Bromo & Jawa Timur"},
   {n:"Bali, Indonesia", img:"bali.jpg", g:"#1f5a8a,#e0a15a", dest:"Bali"},
-  {n:"Gunung Rinjani, Lombok", img:"rinjani.jpg", g:"#1f6b6b,#4aa0a0", dest:"Lombok"}
+  {n:"Semarang, Jawa Tengah", img:"semarang.jpg", g:"#1a4a6b,#2a7a9a", dest:"Semarang & Sekitarnya"}
 ];

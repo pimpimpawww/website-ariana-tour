@@ -1,11 +1,12 @@
 import { PACKAGES } from "../data/packages";
-import { waLink } from "../lib/wa";
+import { useWaModal } from "../lib/WaModalContext";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 const grad = (g: string) =>
   `linear-gradient(135deg,${g.split(",")[0]},${g.split(",")[1]})`;
 
 export default function PromoPackages() {
+  const { openWaModal } = useWaModal();
   return (
     <section className="promo" id="promo">
       <div className="wrap">
@@ -18,34 +19,25 @@ export default function PromoPackages() {
           {PACKAGES.map((p) => (
             <article className="pkg" key={p.name}>
               <span className="badge">{p.badge}</span>
-              <div
-                className="img"
-                style={{
-                  backgroundImage: `url(/assets/${p.img}),${grad(p.g)}`,
-                }}
-              />
+              <div className="img" style={{ backgroundImage: `url(/assets/${p.img}),${grad(p.g)}` }} />
               <div className="pkg-body">
                 <h3>{p.name}</h3>
                 <span className="dur">{p.dur}</span>
                 <ul>
-                  {p.items.map((i) => (
-                    <li key={i}>{i}</li>
-                  ))}
+                  {p.items.map((i) => <li key={i}>{i}</li>)}
                 </ul>
                 <div className="price">
                   {p.old ? <s>{p.old}</s> : null}
                   <b>{p.price}</b>
                 </div>
-                <a
+                <button
                   className="btn btn-wa"
-                  href={waLink(
-                    `Halo Ariana Tour, saya tertarik paket promo: ${p.name} (${p.dur}). Mohon info jadwal, harga & ketersediaan.`,
+                  onClick={() => openWaModal(
+                    `Halo Ariana Tour, saya tertarik paket promo: ${p.name} (${p.dur}). Mohon info jadwal, harga & ketersediaan.`
                   )}
-                  target="_blank"
-                  rel="noopener noreferrer"
                 >
                   <WhatsAppIcon size={16} /> Pesan via WhatsApp
-                </a>
+                </button>
               </div>
             </article>
           ))}

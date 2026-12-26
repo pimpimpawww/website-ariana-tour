@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import Navbar from "./Navbar";
 import { SLIDES } from "../data/slides";
-import { waLink } from "../lib/wa";
+import { useWaModal } from "../lib/WaModalContext";
 import { waMessages } from "../data/site";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function Hero() {
   const [cur, setCur] = useState(0);
+  const { openWaModal } = useWaModal();
 
   useEffect(() => {
     const timer = window.setInterval(
@@ -20,12 +21,8 @@ export default function Hero() {
 
   return (
     <header className="hero" id="home">
-      <div
-        className="hero-bg"
-        style={{ backgroundImage: `url(/assets/${s.img})` }}
-      />
+      <div className="hero-bg" style={{ backgroundImage: `url(/assets/${s.img})` }} />
       <Navbar />
-
       <div className="wrap hero-body">
         <h1 dangerouslySetInnerHTML={{ __html: s.t }} />
         <div className="hero-desc">
@@ -34,14 +31,12 @@ export default function Hero() {
         </div>
         <div className="hero-btns">
           <a className="btn btn-gold" href="#promo">Lihat Paket Promo</a>
-          <a
+          <button
             className="btn btn-wa"
-            href={waLink(waMessages.askPackage)}
-            target="_blank"
-            rel="noopener noreferrer"
+            onClick={() => openWaModal(waMessages.askPackage)}
           >
             <WhatsAppIcon size={18} /> Chat WhatsApp
-          </a>
+          </button>
         </div>
       </div>
       <div className="dots">

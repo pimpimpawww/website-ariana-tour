@@ -1,17 +1,16 @@
-import { waLink } from "../lib/wa";
+import { useWaModal } from "../lib/WaModalContext";
 import { waMessages } from "../data/site";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function WhatsAppFloat() {
+  const { openWaModal } = useWaModal();
   return (
-    <a
+    <button
       className="wa-float"
-      href={waLink(waMessages.askPackage)}
-      target="_blank"
-      rel="noopener noreferrer"
+      onClick={() => openWaModal(waMessages.askPackage)}
     >
       <WhatsAppIcon size={22} />
       Chat WhatsApp
-    </a>
+    </button>
   );
 }
